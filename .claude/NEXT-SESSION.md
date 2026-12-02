@@ -1,7 +1,7 @@
 # NEXT SESSION — current status & what to do next
 
 Live handoff. Update as work progresses. (Plan = `ROADMAP.md`; contract = `SPEC.md`; gotchas = `MEMORY.md`.)
-Last updated: 2026-07-02.
+Last updated: 2026-12-02.
 
 ## Where we are
 
@@ -51,6 +51,17 @@ shinyapps.io tutorial deployments have been **undeployed** by the author, and th
 - **Originals retired:** author undeployed the three shinyapps tutorials; `danmaclean/databases` archived.
   Residual: the two hubs' downloadable **PDF/EPUB** still show the old DB URL until their next full render
   (cosmetic; chatbot links were HTML-sidebar-only so never in the PDFs).
+
+## EnsemblBacteria archive repoint (2026-12-02)
+
+EnsemblBacteria was redesigned; `bacteria.ensembl.org` now 308-redirects to the new `www.ensembl.org`.
+`01-transcriptomes.qmd` now sends students to the archive **https://jun2026-bacteria.ensembl.org**
+(release 63) plus a callout telling them to stay on the archive. Checked against the archive: the
+`Search for a genome` box, the `gca_004802935` assembly page, its `Gene annotation` → `FASTA` link and
+the `cds/Escherichia_coli_k_12_gca_004802935.ASM480293v1.cds.all.fa.gz` file all still exist. Release-63
+species list has ~1,257 *E. coli* genomes ("about 1,200" holds). **Unverified:** `ensembl-2` "about 26"
+K-12 genomes — the species list shows only 12 (taxid 83333) to 14 (name contains K-12); the answer is
+still the nearest option, left as-is per flag-don't-fix. Needs an author click-check in the browser.
 
 ## Key facts / maintenance notes
 
