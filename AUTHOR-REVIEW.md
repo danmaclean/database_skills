@@ -33,7 +33,7 @@ Nothing here blocks rendering — the book renders clean end-to-end. These are e
 Several "correct" answers are **live database facts that grow/change over time**, so they will
 eventually be wrong. Stable identifiers (taxon IDs, accessions) are fine; counts and sizes drift.
 
-- transcriptomes `ensembl-1` ("about 1,200" E. coli genomes), `ensembl-2` ("about 26" K-12 genomes).
+- transcriptomes `ensembl-1` ("about 1,200" E. coli genomes), `ensembl-2` ("about 14" K-12 genomes; was "about 26" until the Dec 2026 archive repoint).
 - genomes `cc-assembly-count-1` ("about 250" assemblies); read-count/size answers (`dload-*`).
 - structures: best-hit ID, 57% identity, TM-scores, helix/residue counts — depend on what
   PDBe/Phyre2/Robetta return today or on reading a 3D viewer.

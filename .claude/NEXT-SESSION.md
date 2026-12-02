@@ -59,9 +59,9 @@ EnsemblBacteria was redesigned; `bacteria.ensembl.org` now 308-redirects to the 
 (release 63) plus a callout telling them to stay on the archive. Checked against the archive: the
 `Search for a genome` box, the `gca_004802935` assembly page, its `Gene annotation` → `FASTA` link and
 the `cds/Escherichia_coli_k_12_gca_004802935.ASM480293v1.cds.all.fa.gz` file all still exist. Release-63
-species list has ~1,257 *E. coli* genomes ("about 1,200" holds). **Unverified:** `ensembl-2` "about 26"
-K-12 genomes — the species list shows only 12 (taxid 83333) to 14 (name contains K-12); the answer is
-still the nearest option, left as-is per flag-don't-fix. Needs an author click-check in the browser.
+species list has ~1,257 *E. coli* genomes ("about 1,200" holds). `ensembl-2` (K-12 genome count) was
+"about 26"; the author click-checked the archive and the filter gives ~14, so the answer is now
+"about 14" (author decision, 2026-12-02). The archive is frozen, so these counts should no longer drift.
 
 ## Key facts / maintenance notes
 
