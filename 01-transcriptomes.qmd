@@ -278,7 +278,12 @@ The 8h run (`SRR3144708`) contains 10,691,872 reads. Note that 9,339,062 is the 
 
 Now that we have the reads, we need the definitive sequences of the transcripts. This will allow us to align the reads to the transcripts, count how many reads align to each and get a measure of the abundance of each transcript in the sample.
 
-Databases like EnsemblBacteria ([https://bacteria.ensembl.org](https://bacteria.ensembl.org)) hold the resources we need. Go there and use the `Search for a genome` box to find `Escherichia coli`.
+Databases like EnsemblBacteria hold the resources we need. The EnsemblBacteria site was redesigned in 2026, so we will use the archived version of the original site at [https://jun2026-bacteria.ensembl.org](https://jun2026-bacteria.ensembl.org/index.html), which still works in the way described here. Go there and use the `Search for a genome` box to find `Escherichia coli`.
+
+:::{.callout-note}
+## Use the archive site
+The old address, `bacteria.ensembl.org`, now redirects to the redesigned Ensembl site, which looks and works differently. Make sure you are on the archive (the page header reads `Ensembl Bacteria Archive`) when following the steps below.
+:::
 
 :::::{.question}
 How many *E. coli* genomes are found?
