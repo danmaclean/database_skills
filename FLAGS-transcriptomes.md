@@ -31,7 +31,7 @@ surfaced here (and marked with an HTML comment at the point of the quirk) rather
 - **Longevity / data-drift risk (whole chapter).** Two answers are live database result counts that
   change over time, not stable identifiers:
   - `ensembl-1` — "about 1,200" *E. coli* genomes in EnsemblBacteria.
-  - `ensembl-2` — "about 26" *E. coli* K12 genomes.
+  - `ensembl-2` — "about 14" *E. coli* K12 genomes (was "about 26"; updated Dec 2026 against the archive site).
   These figures grow as new assemblies are deposited and may become wrong. Taxon IDs and accessions
   (`GSE77674`, `GSM2055958`, `SRR3144708`, `SRR3144643`, `83333`, `gca_004802935`) are stable. No fix
   applied — noting the maintenance risk for the author.
