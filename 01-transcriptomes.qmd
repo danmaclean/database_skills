@@ -215,19 +215,44 @@ The 14h reads are stored under Run accession `SRR3144643`. As before, the `SRX` 
 
 Now that we have identified the run accessions we are able to download the actual reads to work on them.
 
-## Downloading data with SRAtools
+## Downloading the reads
 
-The web page provides a download button for the data, and while for this small transcriptome with small files (relatively speaking) downloading through the browser might work, we can do this better using the `SRAtools` package on the command-line.
+The web page provides a download button for the data, and while for this small transcriptome with small files (relatively speaking) downloading through the browser might work, we can do this better on the command-line.
 
-Start up your terminal program. We can use the `SRAtools` package to retrieve data in one step. We use the `fastq-dump` command to prepare the data and download it to an uncompressed text file in fastq format. Note that often you will not want uncompressed data as raw read data can be very large. You can check the SRAtools manuals for more flexible download options [here](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/#download-sequence-data-files-usi).
+The same reads are held in more than one archive. The SRA at NCBI and the ENA at EMBL-EBI mirror each other, so a run accession like `SRR3144643` works at both. ENA stores each run as ready-made, compressed fastq files that we can fetch directly with the general purpose download tool `wget`. This is the quickest way to get the reads.
 
-Download the reads for each run e.g. — with ID `SRR3144643` as follows:
+These runs are paired-end, so ENA holds two files for each: `_1` with the forward reads and `_2` with the reverse reads. We will only need the forward reads here, so we download just the `_1` file for each run.
+
+Start up your terminal program. Download the reads for both runs as follows:
+
+```
+wget https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR314/003/SRR3144643/SRR3144643_1.fastq.gz &
+wget https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR314/008/SRR3144708/SRR3144708_1.fastq.gz &
+wait
+```
+
+The `&` at the end of each `wget` line starts that download in the background, so both files come down at the same time, and `wait` holds until both have finished. The files are about 600 Mb and 800 Mb, so expect this to take around ten to fifteen minutes. Note that we leave the files compressed (`.gz`), raw read data can be very large and most tools, including the ones we use here, can read compressed files directly.
+
+Make sure you have the runs for both the 8h and 14h samples. Use the run and sample name information you found earlier to work out which is which.
+
+:::{.callout-note collapse="true"}
+## The other way: `fastq-dump` from SRAtools
+The `SRAtools` package from NCBI retrieves data from the SRA by run accession in one step. The `fastq-dump` command downloads the run, converts it and writes an uncompressed text file in fastq format:
 
 ```
 fastq-dump SRR3144643
 ```
 
-Make sure you download runs for both 8h and 14h samples. Use the run and sample name information you found earlier.
+When it finishes it reports how many reads ('spots') it read and wrote. It is convenient because you only need the accession, but it can be very slow, for these runs it can take the best part of an hour, so we don't use it here. If you do use it, your read file will be called `SRR3144643.fastq`, so use that name in the commands later on. You can check the SRAtools manuals for more flexible download options [here](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/#download-sequence-data-files-usi).
+:::
+
+Each read in a fastq file takes up exactly four lines, so we can count the reads in a file by counting its lines and dividing by four. `gunzip -c` uncompresses the file to the screen without changing it and `wc -l` counts the lines:
+
+```
+gunzip -c SRR3144643_1.fastq.gz | wc -l
+```
+
+Divide the number you get by four to get the number of reads. Do this for both files.
 
 :::::{.question}
 How many reads were downloaded for 14h?
@@ -249,7 +274,7 @@ How many reads were downloaded for 14h?
 
 :::{.callout-note collapse="true"}
 ## Why?
-`fastq-dump` reports how many reads ('spots') it wrote, and for the 14h run (`SRR3144643`) that total is 9,339,062. This count is a property of the run itself, so anyone downloading the same accession gets the same number.
+The 14h file (`SRR3144643_1.fastq.gz`) has 37,356,248 lines and each read takes four of them, so it holds 9,339,062 reads. This count is a property of the run itself, so anyone downloading the same accession gets the same number.
 :::
 
 <!-- FLAG dload-2: source marks TWO answers correct=TRUE (10,691,872 and 9,339,062). 9,339,062 is the 14h count (see dload-1), so the intended 8h answer is 10,691,872. Marked 10,691,872 as the single correct choice. -->
@@ -361,12 +386,12 @@ which only takes a moment for this small genome. The command indicates that we w
 
 ### Quantification
 
-Now we can estimate the transcript abundances, once for each file of sample reads. We treat the file as if single-ended, though better quantification can be achieved if you have paired end info.
+Now we can estimate the transcript abundances, once for each file of sample reads. We only downloaded the forward reads so we treat the data as single-ended, though better quantification can be achieved if you use the paired end info.
 
 For the 8h reads we can use this command line
 
 ```
-kallisto quant -i ecoli_index.idx -o 8h -b 100 --single -l 180 -s 20 SRR3144708.fastq
+kallisto quant -i ecoli_index.idx -o 8h -b 100 --single -l 180 -s 20 SRR3144708_1.fastq.gz
 ```
 
 which runs `quant` using index `-i ecoli_index.idx`, the results will be output to a folder called `8h` (`-o 8h`). One hundred bootstrap repetitions are performed (`-b 100`), single end mode is used (`--single`) and the length (`-l 180`) and SD of fragments (`-s 20`), is given.
@@ -374,7 +399,7 @@ which runs `quant` using index `-i ecoli_index.idx`, the results will be output 
 The corresponding command line for the 14h reads is as follows
 
 ```
-kallisto quant -i ecoli_index.idx -o 14h -b 100 --single -l 180 -s 20 SRR3144643.fastq
+kallisto quant -i ecoli_index.idx -o 14h -b 100 --single -l 180 -s 20 SRR3144643_1.fastq.gz
 ```
 
 ### Examining abundances.tsv

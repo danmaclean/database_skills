@@ -63,6 +63,16 @@ species list has ~1,257 *E. coli* genomes ("about 1,200" holds). `ensembl-2` (K-
 "about 26"; the author click-checked the archive and the filter gives ~14, so the answer is now
 "about 14" (author decision, 2026-12-02). The archive is frozen, so these counts should no longer drift.
 
+## Read download switched to wget from ENA (2026-12-02)
+
+Author decision after a slow lab: in `01-transcriptomes.qmd` the main thread now downloads the two
+`_1.fastq.gz` files from ENA over HTTPS with `wget` (in parallel), counts reads with
+`gunzip -c … | wc -l` ÷ 4, and runs `kallisto quant` on `SRR…_1.fastq.gz`. `fastq-dump` is now a
+collapsed callout. Measured: ENA serves ~1 MB/s per connection (parallel connections scale), so the two
+files take ~10–15 min. **Note:** in the course Colab, `fastq-dump` is not the real tool — a setup cell
+wraps it to `wget` both `_1` and `_2` from ENA over FTP (which stalled/retried, ~40 min for one run).
+The Colab setup cells are the author's to edit; not in this repo.
+
 ## Key facts / maintenance notes
 
 - **This book has no R** — pure Quarto + naquiz. Don't add webR/renv/knitr. Don't re-`quarto add` naquiz
