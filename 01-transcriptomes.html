@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2486e1f0a3ee9ee1fc393803a1361cdb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9fe45fe8eca0aca26066c3515e6521f3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e4afa1008962b3e1a90548925bd74abf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/alpine-3.12/buttons.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -156,7 +156,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#about-this-chapter" id="toc-about-this-chapter" class="nav-link active" data-scroll-target="#about-this-chapter"><span class="header-section-number">2.1</span> About this chapter</a></li>
   <li><a href="#aims" id="toc-aims" class="nav-link" data-scroll-target="#aims"><span class="header-section-number">2.2</span> Aims</a></li>
   <li><a href="#browsing-for-expression-data" id="toc-browsing-for-expression-data" class="nav-link" data-scroll-target="#browsing-for-expression-data"><span class="header-section-number">2.3</span> Browsing for expression data</a></li>
-  <li><a href="#downloading-data-with-sratools" id="toc-downloading-data-with-sratools" class="nav-link" data-scroll-target="#downloading-data-with-sratools"><span class="header-section-number">2.4</span> Downloading data with SRAtools</a></li>
+  <li><a href="#downloading-the-reads" id="toc-downloading-the-reads" class="nav-link" data-scroll-target="#downloading-the-reads"><span class="header-section-number">2.4</span> Downloading the reads</a></li>
   <li><a href="#estimating-transcript-counts-with-kallisto" id="toc-estimating-transcript-counts-with-kallisto" class="nav-link" data-scroll-target="#estimating-transcript-counts-with-kallisto"><span class="header-section-number">2.5</span> Estimating transcript counts with <em>kallisto</em></a>
   <ul class="collapse">
   <li><a href="#building-the-index" id="toc-building-the-index" class="nav-link" data-scroll-target="#building-the-index"><span class="header-section-number">2.5.1</span> Building the index</a></li>
@@ -493,13 +493,38 @@ Why?
 </div>
 <p>Now that we have identified the run accessions we are able to download the actual reads to work on them.</p>
 </section>
-<section id="downloading-data-with-sratools" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="downloading-data-with-sratools"><span class="header-section-number">2.4</span> Downloading data with SRAtools</h2>
-<p>The web page provides a download button for the data, and while for this small transcriptome with small files (relatively speaking) downloading through the browser might work, we can do this better using the <code>SRAtools</code> package on the command-line.</p>
-<p>Start up your terminal program. We can use the <code>SRAtools</code> package to retrieve data in one step. We use the <code>fastq-dump</code> command to prepare the data and download it to an uncompressed text file in fastq format. Note that often you will not want uncompressed data as raw read data can be very large. You can check the SRAtools manuals for more flexible download options <a href="https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/#download-sequence-data-files-usi">here</a>.</p>
-<p>Download the reads for each run e.g.&nbsp;— with ID <code>SRR3144643</code> as follows:</p>
+<section id="downloading-the-reads" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="downloading-the-reads"><span class="header-section-number">2.4</span> Downloading the reads</h2>
+<p>The web page provides a download button for the data, and while for this small transcriptome with small files (relatively speaking) downloading through the browser might work, we can do this better on the command-line.</p>
+<p>The same reads are held in more than one archive. The SRA at NCBI and the ENA at EMBL-EBI mirror each other, so a run accession like <code>SRR3144643</code> works at both. ENA stores each run as ready-made, compressed fastq files that we can fetch directly with the general purpose download tool <code>wget</code>. This is the quickest way to get the reads.</p>
+<p>These runs are paired-end, so ENA holds two files for each: <code>_1</code> with the forward reads and <code>_2</code> with the reverse reads. We will only need the forward reads here, so we download just the <code>_1</code> file for each run.</p>
+<p>Start up your terminal program. Download the reads for both runs as follows:</p>
+<pre><code>wget https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR314/003/SRR3144643/SRR3144643_1.fastq.gz &amp;
+wget https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR314/008/SRR3144708/SRR3144708_1.fastq.gz &amp;
+wait</code></pre>
+<p>The <code>&amp;</code> at the end of each <code>wget</code> line starts that download in the background, so both files come down at the same time, and <code>wait</code> holds until both have finished. The files are about 600 Mb and 800 Mb, so expect this to take around ten to fifteen minutes. Note that we leave the files compressed (<code>.gz</code>), raw read data can be very large and most tools, including the ones we use here, can read compressed files directly.</p>
+<p>Make sure you have the runs for both the 8h and 14h samples. Use the run and sample name information you found earlier to work out which is which.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+The other way: <code>fastq-dump</code> from SRAtools
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <code>SRAtools</code> package from NCBI retrieves data from the SRA by run accession in one step. The <code>fastq-dump</code> command downloads the run, converts it and writes an uncompressed text file in fastq format:</p>
 <pre><code>fastq-dump SRR3144643</code></pre>
-<p>Make sure you download runs for both 8h and 14h samples. Use the run and sample name information you found earlier.</p>
+<p>When it finishes it reports how many reads (‘spots’) it read and wrote. It is convenient because you only need the accession, but it can be very slow, for these runs it can take the best part of an hour, so we don’t use it here. If you do use it, your read file will be called <code>SRR3144643.fastq</code>, so use that name in the commands later on. You can check the SRAtools manuals for more flexible download options <a href="https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/#download-sequence-data-files-usi">here</a>.</p>
+</div>
+</div>
+</div>
+<p>Each read in a fastq file takes up exactly four lines, so we can count the reads in a file by counting its lines and dividing by four. <code>gunzip -c</code> uncompresses the file to the screen without changing it and <code>wc -l</code> counts the lines:</p>
+<pre><code>gunzip -c SRR3144643_1.fastq.gz | wc -l</code></pre>
+<p>Divide the number you get by four to get the number of reads. Do this for both files.</p>
 <div class="question">
 <p>How many reads were downloaded for 14h?</p>
 <div class="choices">
@@ -519,7 +544,7 @@ Why?
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -528,9 +553,9 @@ Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>fastq-dump</code> reports how many reads (‘spots’) it wrote, and for the 14h run (<code>SRR3144643</code>) that total is 9,339,062. This count is a property of the run itself, so anyone downloading the same accession gets the same number.</p>
+<p>The 14h file (<code>SRR3144643_1.fastq.gz</code>) has 37,356,248 lines and each read takes four of them, so it holds 9,339,062 reads. This count is a property of the run itself, so anyone downloading the same accession gets the same number.</p>
 </div>
 </div>
 </div>
@@ -554,7 +579,7 @@ Why?
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -563,7 +588,7 @@ Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The 8h run (<code>SRR3144708</code>) contains 10,691,872 reads. Note that 9,339,062 is the count for the <em>14h</em> run, so it’s a tempting but wrong distractor here.</p>
 </div>
@@ -603,7 +628,7 @@ Use the archive site
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -612,7 +637,7 @@ Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>E. coli</em> is one of the most heavily sequenced organisms, so a search returns on the order of a thousand assemblies — far more than a single reference. The exact figure grows over time as new assemblies are deposited.</p>
 </div>
@@ -638,7 +663,7 @@ Why?
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -647,7 +672,7 @@ Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Filtering by the K-12 strain taxon ID narrows the list from all <em>E. coli</em> assemblies down to the dozen or so that belong to that strain. Filtering on a stable taxid is the reliable way to pick out the strain you actually want.</p>
 </div>
@@ -670,12 +695,12 @@ Why?
 </section>
 <section id="quantification" class="level3" data-number="2.5.2">
 <h3 data-number="2.5.2" class="anchored" data-anchor-id="quantification"><span class="header-section-number">2.5.2</span> Quantification</h3>
-<p>Now we can estimate the transcript abundances, once for each file of sample reads. We treat the file as if single-ended, though better quantification can be achieved if you have paired end info.</p>
+<p>Now we can estimate the transcript abundances, once for each file of sample reads. We only downloaded the forward reads so we treat the data as single-ended, though better quantification can be achieved if you use the paired end info.</p>
 <p>For the 8h reads we can use this command line</p>
-<pre><code>kallisto quant -i ecoli_index.idx -o 8h -b 100 --single -l 180 -s 20 SRR3144708.fastq</code></pre>
+<pre><code>kallisto quant -i ecoli_index.idx -o 8h -b 100 --single -l 180 -s 20 SRR3144708_1.fastq.gz</code></pre>
 <p>which runs <code>quant</code> using index <code>-i ecoli_index.idx</code>, the results will be output to a folder called <code>8h</code> (<code>-o 8h</code>). One hundred bootstrap repetitions are performed (<code>-b 100</code>), single end mode is used (<code>--single</code>) and the length (<code>-l 180</code>) and SD of fragments (<code>-s 20</code>), is given.</p>
 <p>The corresponding command line for the 14h reads is as follows</p>
-<pre><code>kallisto quant -i ecoli_index.idx -o 14h -b 100 --single -l 180 -s 20 SRR3144643.fastq</code></pre>
+<pre><code>kallisto quant -i ecoli_index.idx -o 14h -b 100 --single -l 180 -s 20 SRR3144643_1.fastq.gz</code></pre>
 </section>
 <section id="examining-abundances.tsv" class="level3" data-number="2.5.3">
 <h3 data-number="2.5.3" class="anchored" data-anchor-id="examining-abundances.tsv"><span class="header-section-number">2.5.3</span> Examining abundances.tsv</h3>
