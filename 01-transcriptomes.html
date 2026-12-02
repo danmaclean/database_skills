@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2486e1f0a3ee9ee1fc393803a1361cdb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-67a386815ad14a03bd5d5ef9ccfe9ae6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9fe45fe8eca0aca26066c3515e6521f3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/alpine-3.12/buttons.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -625,7 +625,7 @@ Why?
 <div x-data="{ answer: '' , clear() { this.answer = '' }}">
 
 <div class="choice correct-choice">
-<p></p><p><input class="form-check-input" type="radio" x-model="answer" value="correct"> <span id="correct" x-show="answer == $el.id" class="badge">✓</span>about 26</p><p></p>
+<p></p><p><input class="form-check-input" type="radio" x-model="answer" value="correct"> <span id="correct" x-show="answer == $el.id" class="badge">✓</span>about 14</p><p></p>
 </div>
 <div class="choice">
 <p></p><p><input class="form-check-input" type="radio" x-model="answer" value="no2"> <span id="no2" x-show="answer == $el.id" class="badge">✗</span>about 1,200</p><p></p>
@@ -649,11 +649,11 @@ Why?
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Filtering by the K-12 strain taxon ID narrows the list from all <em>E. coli</em> assemblies down to the couple of dozen that belong to that strain. Filtering on a stable taxid is the reliable way to pick out the strain you actually want.</p>
+<p>Filtering by the K-12 strain taxon ID narrows the list from all <em>E. coli</em> assemblies down to the dozen or so that belong to that strain. Filtering on a stable taxid is the reliable way to pick out the strain you actually want.</p>
 </div>
 </div>
 </div>
-<p>There are so many results because numerous different sequencing projects have used this organism so there are lots of assemblies of the strains and substrains of <em>E. coli</em>. For our purposes we can select any of the assemblies but the differences may be important for your real lab work. Click the link in the <code>species</code> column of the top result (with assembly accession <code>gca_004802935</code>) to go to the page for that assembly.</p>
+<p>There are so many results because numerous different sequencing projects have used this organism so there are lots of assemblies of the strains and substrains of <em>E. coli</em>. For our purposes we can select any of the assemblies but the differences may be important for your real lab work. Click the link in the <code>species</code> column of the top correctly matching result (the one with assembly accession <code>gca_004802935</code>) to go to the page for that assembly.</p>
 <p>In the <code>Gene annotation</code> box, select the <code>FASTA</code> link in the <code>Download genes</code> section to open up a link to the files containing the transcript sequences. The sequences of the transcripts are in a folder called <code>cds</code> (for coding sequence). Open that and copy the file called <code>Escherichia_coli_k_12_gca_004802935.ASM480293v1.cds.all.fa.gz</code> to the same place you downloaded the reads to. Using drag and drop is fine, as this file should be very small.</p>
 <p>The file extension <code>.gz</code> indicates this file is compressed with <code>gzip</code>. On some systems you can uncompress it with a double click of the icon or you can do it on the command line like this</p>
 <pre><code>gunzip Escherichia_coli_k_12_gca_004802935.ASM480293v1.cds.all.fa.gz</code></pre>
