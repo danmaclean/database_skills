@@ -30,6 +30,7 @@ The easiest is the pre-built Google Colab document, which has everything ready t
 
 Alternatively, you can install the tools on your own machine. You'll need:
 
+- `wget` (already present on most Linux systems; on macOS it can be installed with bioconda or Homebrew)
 - [SRA Toolkit](https://github.com/ncbi/sra-tools/wiki/01.-Downloading-SRA-Toolkit)
 - [SPAdes](https://github.com/ablab/spades)
 - [prokka](https://github.com/tseemann/prokka)

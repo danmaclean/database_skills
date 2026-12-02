@@ -54,8 +54,8 @@ These are newly written prose — please science-check:
 7. **Run id for the 8h sample?** — reads live under a Run (`SRR`) accession; `SRX...` is an
    Experiment/library accession.
 8. **Run id for the 14h sample?** — same `SRR` vs `SRX` distinction; 14h reads under `SRR3144643`.
-9. **Reads downloaded for 14h?** — `fastq-dump` reports reads/spots written; 9,339,062 for
-   `SRR3144643`; count is a fixed property of the run.
+9. **Reads downloaded for 14h?** — lines in the fastq file ÷ 4 (was: `fastq-dump` reports spots written;
+   reworded Dec 2026 when the download moved to `wget` from ENA); 9,339,062 for `SRR3144643`; count is a fixed property of the run.
 10. **Reads downloaded for 8h?** — 10,691,872 for `SRR3144708`; 9,339,062 is the 14h count and a
     tempting distractor.
 11. **How many E. coli genomes in EnsemblBacteria?** — heavily sequenced organism ⇒ ~1,200 assemblies;
