@@ -333,7 +333,7 @@ about 31000
 Filtering by the K-12 strain taxon ID narrows the list from all *E. coli* assemblies down to the dozen or so that belong to that strain. Filtering on a stable taxid is the reliable way to pick out the strain you actually want.
 :::
 
-There are so many results because numerous different sequencing projects have used this organism so there are lots of assemblies of the strains and substrains of *E. coli*. For our purposes we can select any of the assemblies but the differences may be important for your real lab work. Click the link in the `species` column of the top result (with assembly accession `gca_004802935`) to go to the page for that assembly.
+There are so many results because numerous different sequencing projects have used this organism so there are lots of assemblies of the strains and substrains of *E. coli*. For our purposes we can select any of the assemblies but the differences may be important for your real lab work. Click the link in the `species` column of the top correctly matching result (the one with assembly accession `gca_004802935`) to go to the page for that assembly.
 
 In the `Gene annotation` box, select the `FASTA` link in the `Download genes` section to open up a link to the files containing the transcript sequences. The sequences of the transcripts are in a folder called `cds` (for coding sequence). Open that and copy the file called `Escherichia_coli_k_12_gca_004802935.ASM480293v1.cds.all.fa.gz` to the same place you downloaded the reads to. Using drag and drop is fine, as this file should be very small.
 
