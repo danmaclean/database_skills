@@ -69,9 +69,23 @@ Author decision after a slow lab: in `01-transcriptomes.qmd` the main thread now
 `_1.fastq.gz` files from ENA over HTTPS with `wget` (in parallel), counts reads with
 `gunzip -c … | wc -l` ÷ 4, and runs `kallisto quant` on `SRR…_1.fastq.gz`. `fastq-dump` is now a
 collapsed callout. Measured: ENA serves ~1 MB/s per connection (parallel connections scale), so the two
-files take ~10–15 min. **Note:** in the course Colab, `fastq-dump` is not the real tool — a setup cell
-wraps it to `wget` both `_1` and `_2` from ENA over FTP (which stalled/retried, ~40 min for one run).
-The Colab setup cells are the author's to edit; not in this repo.
+files take ~10–15 min.
+
+## Colab tool setup rebuilt (2026-12-02)
+
+The course Colab's tools live in **`danmaclean/databases_colab`** (not this repo). Its setup is now one
+cell: `!curl -fsSL https://raw.githubusercontent.com/danmaclean/databases_colab/main/setup.sh | bash`
+(the author edited the base notebook). `setup.sh` installs `kallisto`, `prokka`, `busco`, `seqfu` with
+micromamba from an exact lock file into `/opt/dbskills` (~2 min on Colab; replaces the old
+condacolab / `python=3.7` cell). Things to know:
+
+- **`fastq-dump` and `spades.py` on Colab are course stand-ins, not the real tools.** `fastq-dump`
+  fetches ready-made fastq from ENA (now over HTTPS, paired files in parallel) and prints hard-coded
+  spot counts; `spades.py` prints a canned log and fetches a pre-computed `test_assembly/`.
+- **BUSCO is pinned at 5.4.2 and needs Python ≤ 3.10** (it uses `open(..., 'rU')`); the lock pins
+  Python 3.10. Bumping BUSCO means re-checking the genomes chapter's `odb10` command and answers.
+- To change a tool version: edit `environment.yml` there, run `./make-lock.sh`, test on a fresh Colab.
+- Author-tested on Colab: setup, `fastq-dump SRR4434292`, `spades.py`, `prokka`, `busco` (n:591).
 
 ## Key facts / maintenance notes
 
