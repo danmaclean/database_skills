@@ -5,8 +5,33 @@ Last updated: 2026-12-02.
 
 ## Where we are
 
-**🎉 LIVE (2026-07-02).** All phases complete. The book is published at
-**https://danmaclean.github.io/database_skills/** (HTTP 200, chapters serving).
+**LIVE and in use by students.** Migration finished 2026-07-02; the repo is now in maintenance. The
+book is published at **https://danmaclean.github.io/database_skills/**.
+
+**Latest session (2026-12-02) — maintenance during a live lab; all merged and live:**
+
+- EnsemblBacteria step repointed to the frozen archive; K-12 answer "about 26" → "about 14" (PRs #1, #2).
+- Read download flipped to `wget` from ENA, `fastq-dump` moved to a callout (PR #3).
+- Course Colab setup rebuilt in `danmaclean/databases_colab` (its PRs #1, #2); the author swapped the
+  notebook's setup cell for the one-liner.
+- Details for each are in the dated sections below.
+
+**▶ Open follow-ups from 2026-12-02 (none blocking):**
+
+1. **`kallisto quant` on the `_1.fastq.gz` files** and **`fastq-dump SRR3144643`** (paired path of the
+   Colab stand-in) have not been run end to end on the new Colab setup. The author confirmed the tools
+   are installed and expects them to be fine. First thing to check if a student reports trouble.
+2. **Example `abundance.tsv` table in `01-transcriptomes.qmd`** was produced from the old data path
+   (both mates in one file, older kallisto). Students now quantify forward reads only with kallisto
+   0.51.1, so their `est_counts`/`tpm` will not match the printed example. It is illustrative ("part of
+   which looks like this"), no quiz depends on it — flagged for the author, not changed. (Same block has
+   a pre-existing `abundances.tsv` / `abundance.tsv` naming mismatch.)
+3. **BUSCO complete/missing counts** — the author confirmed `n:591` on the new setup; the book's
+   531 found / 59 missing (89.85%) come from the canned example output and were not compared.
+4. Not confirmed whether `gca_004802935` is literally the first row after filtering; the text now says
+   "the top correctly matching result (the one with assembly accession `gca_004802935`)".
+
+**Original go-live state (2026-07-02):**
 
 - **`master`** = the trunk AND live source (scaffold + 3 converted chapters + author-approved fixes +
   FLAGS/AUTHOR-REVIEW docs), pushed to `github.com/danmaclean/database_skills` (public).
@@ -93,11 +118,16 @@ condacolab / `python=3.7` cell). Things to know:
   (clobbers the vendored `.choices`-scoped CSS fix; see `MEMORY.md`). Migrate-verbatim/flag-don't-fix and
   the known content quirks are in `SPEC.md` / `AUTHOR-REVIEW.md`.
 - **`master` = trunk + live source**; `publish.yml` republishes `gh-pages` on every push. Never commit `docs/`.
+- **PR flow:** feature branch → PR → `render` check → **the author merges** (see `CLAUDE.md`). Pages
+  goes live about a minute after `publish.yml` finishes.
+- **The book and `danmaclean/databases_colab` are coupled** — commands, file names and tool versions
+  must agree. See `MEMORY.md` → "Course Colab".
 - **Committed-docs hubs (`data_science`, `data_science_tsl`):** to change a link without a heavy render,
   edit source `.qmd` + `docs/*.html` + `idx/*.json` together (the surgical pattern used here).
 - **Drift-prone answers** (live DB counts) are catalogued in `AUTHOR-REVIEW.md` for a future refresh pass.
 
 ---
 *History: scaffolded (Phase 0) → 3 chapters converted via parallel agents (Phase 1) → integration/QA
-(Phase 2) → author review + go-live (Phase 3) → course integration/parity (above). The conversion agent
-prompts remain in `.claude/prompts/` for reference.*
+(Phase 2) → author review + go-live (Phase 3) → course integration/parity → maintenance (2026-12-02:
+EnsemblBacteria archive, wget read download, Colab setup rebuild). The conversion agent prompts remain in
+`.claude/prompts/` for reference.*
