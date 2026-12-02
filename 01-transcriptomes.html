@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2486e1f0a3ee9ee1fc393803a1361cdb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e4b9a4ba5d8a7e950ef79f6888d54b71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-67a386815ad14a03bd5d5ef9ccfe9ae6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/alpine-3.12/buttons.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -570,7 +570,20 @@ Why?
 </div>
 </div>
 <p>Now that we have the reads, we need the definitive sequences of the transcripts. This will allow us to align the reads to the transcripts, count how many reads align to each and get a measure of the abundance of each transcript in the sample.</p>
-<p>Databases like EnsemblBacteria (<a href="https://bacteria.ensembl.org">https://bacteria.ensembl.org</a>) hold the resources we need. Go there and use the <code>Search for a genome</code> box to find <code>Escherichia coli</code>.</p>
+<p>Databases like EnsemblBacteria hold the resources we need. The EnsemblBacteria site was redesigned in 2026, so we will use the archived version of the original site at <a href="https://jun2026-bacteria.ensembl.org/index.html">https://jun2026-bacteria.ensembl.org</a>, which still works in the way described here. Go there and use the <code>Search for a genome</code> box to find <code>Escherichia coli</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Use the archive site
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The old address, <code>bacteria.ensembl.org</code>, now redirects to the redesigned Ensembl site, which looks and works differently. Make sure you are on the archive (the page header reads <code>Ensembl Bacteria Archive</code>) when following the steps below.</p>
+</div>
+</div>
 <div class="question">
 <p>How many <em>E. coli</em> genomes are found?</p>
 <div class="choices">
@@ -590,7 +603,7 @@ Why?
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -599,7 +612,7 @@ Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><em>E. coli</em> is one of the most heavily sequenced organisms, so a search returns on the order of a thousand assemblies — far more than a single reference. The exact figure grows over time as new assemblies are deposited.</p>
 </div>
@@ -625,7 +638,7 @@ Why?
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -634,7 +647,7 @@ Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Filtering by the K-12 strain taxon ID narrows the list from all <em>E. coli</em> assemblies down to the couple of dozen that belong to that strain. Filtering on a stable taxid is the reliable way to pick out the strain you actually want.</p>
 </div>
